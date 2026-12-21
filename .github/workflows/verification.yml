@@ -36,3 +36,18 @@ jobs:
         if: runner.os == 'Linux'
         shell: bash
         run: if test -f formal/run.py; then python formal/run.py; fi
+      - name: Configure pinned Node for the Studio
+        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
+        with:
+          node-version: '22.22.1'
+          package-manager-cache: false
+      - name: Test and build the actual Studio
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm --prefix studio ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+          npm --prefix studio test
+          npm --prefix studio run build
+          python -m unittest discover -s tests -v
+          python -m phihabitat.acceptance
+          python -m phihabitat.acceptance --matrix
