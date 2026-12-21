@@ -1,0 +1,1 @@
+"""Synthetic PhiHabitat research environment."""

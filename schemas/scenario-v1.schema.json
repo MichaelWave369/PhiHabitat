@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "seed",
+    "ticks",
+    "severity",
+    "fault"
+  ],
+  "properties": {
+    "profile": {
+      "enum": [
+        "terrestrial",
+        "remote",
+        "underwater",
+        "orbital",
+        "lunar",
+        "interplanetary"
+      ]
+    },
+    "fault": {
+      "enum": [
+        "none",
+        "resource",
+        "crop",
+        "blackout",
+        "single",
+        "shared",
+        "maintenance"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "ticks": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 128
+    },
+    "severity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}
