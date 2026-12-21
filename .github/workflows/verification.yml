@@ -1,0 +1,38 @@
+name: Living Horizon verification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'relay/living-horizon-*']
+permissions:
+  contents: read
+jobs:
+  reference:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - name: Use pinned Python with native Windows build
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.12.10'
+      - name: Check out exact public source without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git fetch --quiet --no-tags --depth=1 https://github.com/MichaelWave369/PhiHabitat.git "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git show -s --format='%H %s' HEAD
+      - name: Test the reference
+        shell: bash
+        run: python -m unittest discover -s tests -v
+      - name: Check formal models when solver is available
+        if: runner.os == 'Linux'
+        shell: bash
+        run: if test -f formal/run.py; then python formal/run.py; fi

@@ -1,0 +1,30 @@
+{
+  "schema": "phihabitat.profiles.v1",
+  "classification": "synthetic_only",
+  "profiles": [
+    {
+      "id": "terrestrial",
+      "assumptions": "Dimensionless resource and reliability perturbations; no pressure, temperature, radiation or survival recommendations."
+    },
+    {
+      "id": "remote",
+      "assumptions": "Dimensionless resource and reliability perturbations; no pressure, temperature, radiation or survival recommendations."
+    },
+    {
+      "id": "underwater",
+      "assumptions": "Dimensionless resource and reliability perturbations; no pressure, temperature, radiation or survival recommendations."
+    },
+    {
+      "id": "orbital",
+      "assumptions": "Dimensionless resource and reliability perturbations; no pressure, temperature, radiation or survival recommendations."
+    },
+    {
+      "id": "lunar",
+      "assumptions": "Dimensionless resource and reliability perturbations; no pressure, temperature, radiation or survival recommendations."
+    },
+    {
+      "id": "interplanetary",
+      "assumptions": "Dimensionless resource and reliability perturbations; no pressure, temperature, radiation or survival recommendations."
+    }
+  ]
+}
